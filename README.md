@@ -162,6 +162,3 @@ Database name: `crime_system`
 ## Acknowledgements
 This project is based on the original **KarnatakaCrimeAI** project by [Harshitha08ND](https://github.com/Harshitha08ND/KarnatakaCrimeAI). In this version the database was moved from MySQL to MongoDB, the backend was rebuilt in Node.js and Express, and separate citizen and officer portals with role-based access were added.
 
-## Author
-[Your Name] - [USN] - [Your College Name]
-Guide: [Faculty name]

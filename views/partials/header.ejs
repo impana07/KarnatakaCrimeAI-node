@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title : 'KarnatakaCrimeAI - Crime Reporting & Tracking System' %></title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="theme-<%= typeof theme !== 'undefined' ? theme : 'neutral' %>">
+    <header class="navbar">
+        <a class="brand" href="/"><h1>KarnatakaCrimeAI</h1></a>
+        <div class="nav-right">
+            <% if (role === 'citizen') { %>
+                <span class="role-tag">Citizen Portal</span>
+                <span>Logged in as <strong><%= userName %></strong></span>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+            <% } else if (role === 'officer') { %>
+                <span class="role-tag">Officer Portal</span>
+                <span><strong><%= userName %></strong></span>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+            <% } else { %>
+                <a href="/citizen/login" class="nav-link">Citizen Portal</a>
+                <a href="/officer/login" class="nav-link">Officer Portal</a>
+            <% } %>
+        </div>
+    </header>
+
+    <main class="container">
+        <% messages.forEach(function (m) { %>
+            <div class="alert alert-<%= m.category %>"><%= m.message %></div>
+        <% }); %>

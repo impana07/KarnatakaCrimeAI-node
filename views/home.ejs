@@ -1,0 +1,19 @@
+<%- include('partials/header', { theme: 'neutral' }) %>
+<div class="hero">
+    <h2>Crime Reporting &amp; Tracking System</h2>
+    <p>Choose your portal to continue.</p>
+</div>
+
+<div class="grid-2 portal-grid">
+    <a class="portal-card portal-citizen" href="/citizen/login">
+        <h3>Citizen Portal</h3>
+        <p>Register a complaint, upload evidence and follow the progress of your cases.</p>
+        <span class="btn btn-primary">Enter as Citizen</span>
+    </a>
+    <a class="portal-card portal-officer" href="/officer/login">
+        <h3>Officer Portal</h3>
+        <p>View the cases assigned to you and update the status of your investigations.</p>
+        <span class="btn btn-primary">Enter as Officer</span>
+    </a>
+</div>
+<%- include('partials/footer') %>

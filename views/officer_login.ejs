@@ -1,0 +1,20 @@
+<%- include('partials/header', { theme: 'officer', title: 'Officer Login - KarnatakaCrimeAI' }) %>
+<div class="login-narrow">
+    <div class="card">
+        <h2>Officer Login</h2>
+        <p class="muted">Use the official email and password issued to you.</p>
+        <form action="/officer/login" method="POST">
+            <div class="form-group">
+                <label>Official Email</label>
+                <input type="email" name="email" placeholder="e.g., b101@police.local" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <p class="muted switch-link">Not an officer? <a href="/citizen/login">Citizen login</a></p>
+    </div>
+</div>
+<%- include('partials/footer') %>

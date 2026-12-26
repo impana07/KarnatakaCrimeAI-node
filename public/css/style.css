@@ -1,0 +1,468 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------- Themes: each portal gets its own colours ---------- */
+body                { --nav: #0f172a; --accent: #1d4ed8; --accent-soft: #dbeafe; --accent-text: #1e40af; }
+body.theme-citizen  { --nav: #0f172a; --accent: #1d4ed8; --accent-soft: #dbeafe; --accent-text: #1e40af; }
+body.theme-officer  { --nav: #064e3b; --accent: #047857; --accent-soft: #d1fae5; --accent-text: #065f46; }
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+body.theme-officer {
+    background: #ecfdf5;
+}
+
+/* ---------- Layout ---------- */
+.navbar {
+    background: var(--nav);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.brand {
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-right {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}
+
+.role-tag {
+    background: var(--accent);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 0.65rem 1.2rem;
+    border: none;
+    background: #e2e8f0;
+    color: #334155;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    margin-bottom: 0.4rem;
+    color: #0f172a;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.btn {
+    padding: 0.65rem 1.3rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-outline {
+    border: 1px solid #fff;
+    color: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+th {
+    background: #f8fafc;
+}
+
+.muted {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.switch-link {
+    margin-top: 1rem;
+}
+
+.login-narrow {
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+/* ---------- Badges and status pills ---------- */
+.badge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-high, .badge-critical {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-medium {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.badge-low {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-pill {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.status-pending             { background: #fef3c7; color: #b45309; }
+.status-under-investigation { background: #dbeafe; color: #1d4ed8; }
+.status-resolved            { background: #dcfce7; color: #15803d; }
+.status-closed              { background: #e2e8f0; color: #475569; }
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.alert-success { background: #dcfce7; color: #166534; }
+.alert-danger  { background: #fee2e2; color: #991b1b; }
+.alert-warning { background: #fef3c7; color: #92400e; }
+
+/* ---------- Home page ---------- */
+.hero {
+    text-align: center;
+    margin: 1rem 0 2rem;
+}
+
+.hero p {
+    color: #64748b;
+    margin-top: 0.4rem;
+}
+
+.portal-card {
+    display: block;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-decoration: none;
+    color: inherit;
+    border-top: 6px solid var(--accent);
+}
+
+.portal-card h3 {
+    margin-bottom: 0.6rem;
+}
+
+.portal-card p {
+    color: #64748b;
+    margin-bottom: 1.2rem;
+}
+
+.portal-citizen { border-top-color: #1d4ed8; }
+.portal-citizen .btn-primary { background: #1d4ed8; }
+.portal-officer { border-top-color: #047857; }
+.portal-officer .btn-primary { background: #047857; }
+
+.portal-card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.error-card {
+    text-align: center;
+}
+
+.error-card h2 {
+    font-size: 3rem;
+}
+
+.error-card p {
+    margin: 0.6rem 0;
+}
+
+/* ---------- Complaint / case cards ---------- */
+.case-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.case-tags {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.case-desc {
+    margin: 1rem 0;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    font-size: 0.92rem;
+    background: #f8fafc;
+    padding: 0.9rem;
+    border-radius: 6px;
+}
+
+.evidence-list {
+    margin-top: 0.8rem;
+    font-size: 0.92rem;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* Progress stepper (citizen view) */
+.stepper {
+    list-style: none;
+    display: flex;
+    margin: 1rem 0;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.step::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background: #e2e8f0;
+}
+
+.step:first-child::before {
+    display: none;
+}
+
+.step .dot {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.step .label {
+    display: block;
+    margin-top: 0.3rem;
+}
+
+.step.done::before,
+.step.current::before {
+    background: var(--accent);
+}
+
+.step.done .dot {
+    background: var(--accent);
+    color: #fff;
+}
+
+.step.current .dot {
+    background: #fff;
+    color: var(--accent);
+    border: 3px solid var(--accent);
+}
+
+.step.done, .step.current {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* History timeline */
+.history {
+    margin-top: 1rem;
+}
+
+.history summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.timeline {
+    list-style: none;
+    margin: 0.8rem 0 0 0.4rem;
+    border-left: 3px solid var(--accent-soft);
+    padding-left: 1rem;
+}
+
+.timeline li {
+    margin-bottom: 0.7rem;
+    font-size: 0.9rem;
+}
+
+/* ---------- Officer portal ---------- */
+.officer-welcome {
+    border-left: 6px solid var(--accent);
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+    color: #334155;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-bottom: 4px solid #e2e8f0;
+}
+
+.stat .num {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.stat.selected {
+    border-bottom-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.officer-box {
+    border: 1px solid #e2e8f0;
+    padding: 1rem;
+    border-radius: 6px;
+    margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+    .step .label {
+        font-size: 0.7rem;
+    }
+}

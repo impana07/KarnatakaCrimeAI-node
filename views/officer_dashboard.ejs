@@ -1,0 +1,81 @@
+<%- include('partials/header', { theme: 'officer', title: 'Officer Dashboard - KarnatakaCrimeAI' }) %>
+<div class="card officer-welcome">
+    <h2><%= officer.officer_rank %> <%= officer.name %></h2>
+    <p class="muted">Badge <%= officer.badge_number %> &middot; <%= total %> case<%= total === 1 ? '' : 's' %> assigned to you</p>
+</div>
+
+<!-- Case counts: click one to filter -->
+<div class="stat-row">
+    <a class="stat <%= selected ? '' : 'selected' %>" href="/officer">
+        <span class="num"><%= total %></span><span>All cases</span>
+    </a>
+    <% statuses.forEach(function (s) { %>
+    <a class="stat stat-<%= slug(s) %> <%= selected === s ? 'selected' : '' %>" href="/officer?status=<%= encodeURIComponent(s) %>">
+        <span class="num"><%= counts[s] %></span><span><%= s %></span>
+    </a>
+    <% }); %>
+</div>
+
+<% cases.forEach(function (c) { %>
+<div class="card case-card" id="case-<%= c.complaint_id %>">
+    <div class="case-head">
+        <div>
+            <h2>Case #<%= c.complaint_id %> &middot; <%= c.crime_producttype %></h2>
+            <small class="muted"><%= c.location %> &middot; incident date <%= c.date %> &middot; <%= c.station_name || '-' %></small>
+        </div>
+        <div class="case-tags">
+            <span class="badge badge-<%= String(c.priority).toLowerCase() %>"><%= c.priority %></span>
+            <span class="status-pill status-<%= slug(c.status) %>"><%= c.status %></span>
+        </div>
+    </div>
+
+    <p class="case-desc"><%= c.description %></p>
+
+    <p><span class="muted">Complainant:</span> <%= c.citizen_name %><%= c.citizen_email ? ' (' + c.citizen_email + ')' : '' %></p>
+
+    <% if (c.files.length) { %>
+    <p class="evidence-list"><span class="muted">Evidence:</span>
+        <% c.files.forEach(function (f, i) { %>
+            <a href="/evidence/<%= f.evidence_id %>" target="_blank"><%= f.original_name || 'View file' %></a><%= i < c.files.length - 1 ? ', ' : '' %>
+        <% }); %>
+    </p>
+    <% } %>
+
+    <form action="/officer/update/<%= c.complaint_id %>" method="POST" class="officer-box">
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Update Status</label>
+                <select name="status">
+                    <% statuses.forEach(function (s) { %>
+                    <option value="<%= s %>" <%= c.status === s ? 'selected' : '' %>><%= s %></option>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Investigation Findings / Progress Note</label>
+                <textarea name="findings" rows="2" placeholder="Describe progress. The citizen can see this."><%= c.findings || '' %></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Update</button>
+    </form>
+
+    <details class="history">
+        <summary>Update history (<%= c.timeline.length %>)</summary>
+        <ul class="timeline">
+            <% c.timeline.forEach(function (h) { %>
+            <li>
+                <strong><%= h.status %></strong>
+                <small class="muted"><%= fmtDate(h.updated_at) %></small>
+                <% if (h.note) { %><div><%= h.note %></div><% } %>
+            </li>
+            <% }); %>
+        </ul>
+    </details>
+</div>
+<% }); %>
+<% if (!cases.length) { %>
+<div class="card">
+    <p><% if (selected) { %>No cases with status <strong><%= selected %></strong>.<% } else { %>No cases are assigned to you yet.<% } %></p>
+</div>
+<% } %>
+<%- include('partials/footer') %>

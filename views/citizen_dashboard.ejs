@@ -1,0 +1,114 @@
+<%- include('partials/header', { theme: 'citizen', title: 'My Complaints - KarnatakaCrimeAI' }) %>
+<div class="tabs">
+    <button class="tab-btn <%= complaints.length ? 'active' : '' %>" data-tab="my-tab">My Complaints (<%= complaints.length %>)</button>
+    <button class="tab-btn <%= complaints.length ? '' : 'active' %>" data-tab="file-tab">File New Complaint</button>
+</div>
+
+<!-- Tab 1: my complaints and their progress -->
+<section id="my-tab" class="tab-content <%= complaints.length ? 'active' : '' %>">
+    <% complaints.forEach(function (c) { %>
+    <div class="card case-card">
+        <div class="case-head">
+            <div>
+                <h2>Complaint #<%= c.complaint_id %> &middot; <%= c.crime_producttype %></h2>
+                <small class="muted"><%= c.location %> &middot; incident date <%= c.date %></small>
+            </div>
+            <div class="case-tags">
+                <span class="badge badge-<%= String(c.priority).toLowerCase() %>"><%= c.priority %></span>
+                <span class="status-pill status-<%= slug(c.status) %>"><%= c.status %></span>
+            </div>
+        </div>
+
+        <ol class="stepper">
+            <% statuses.forEach(function (s, i) { %>
+            <li class="step <%= i < c.step ? 'done' : (i === c.step ? 'current' : '') %>">
+                <span class="dot"><%- i < c.step ? '&#10003;' : (i + 1) %></span>
+                <span class="label"><%= s %></span>
+            </li>
+            <% }); %>
+        </ol>
+
+        <p class="case-desc"><%= c.description %></p>
+
+        <div class="detail-grid">
+            <div><span class="muted">Assigned officer</span><br>
+                <%= c.officer_name ? (c.officer_name + ' (' + c.officer_rank + ')') : 'Not assigned yet' %></div>
+            <div><span class="muted">Police station</span><br><%= c.station_name || '-' %></div>
+            <div><span class="muted">Officer's findings</span><br><%= c.findings || 'Awaiting investigation' %></div>
+        </div>
+
+        <% if (c.files.length) { %>
+        <p class="evidence-list"><span class="muted">Evidence:</span>
+            <% c.files.forEach(function (f, i) { %>
+                <a href="/evidence/<%= f.evidence_id %>" target="_blank"><%= f.original_name || 'View file' %></a><%= i < c.files.length - 1 ? ', ' : '' %>
+            <% }); %>
+        </p>
+        <% } %>
+
+        <details class="history">
+            <summary>Progress history (<%= c.timeline.length %>)</summary>
+            <ul class="timeline">
+                <% c.timeline.forEach(function (h) { %>
+                <li>
+                    <strong><%= h.status %></strong>
+                    <small class="muted"><%= fmtDate(h.updated_at) %></small>
+                    <% if (h.note) { %><div><%= h.note %></div><% } %>
+                </li>
+                <% }); %>
+            </ul>
+        </details>
+    </div>
+    <% }); %>
+    <% if (!complaints.length) { %>
+    <div class="card"><p>You have not filed any complaints yet. Use the <strong>File New Complaint</strong> tab.</p></div>
+    <% } %>
+</section>
+
+<!-- Tab 2: file a new complaint -->
+<section id="file-tab" class="tab-content <%= complaints.length ? '' : 'active' %>">
+    <div class="card">
+        <h2>Report a Crime / Incident</h2>
+        <form action="/citizen/complaint" method="POST" enctype="multipart/form-data">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Crime / Incident Type</label>
+                    <select name="crime_producttype" required>
+                        <% crimeTypes.forEach(function (t) { %><option value="<%= t %>"><%= t %></option><% }); %>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Police Station Jurisdiction</label>
+                    <select name="station_id" required>
+                        <% stations.forEach(function (s) { %>
+                            <option value="<%= s.station_id %>"><%= s.name %> (<%= s.jurisdiction_area %>)</option>
+                        <% }); %>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Incident Location</label>
+                    <input type="text" name="location" placeholder="e.g., Sayyaji Rao Road, Mysuru" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Incident</label>
+                    <input type="date" name="date" max="<%= today %>" required>
+                </div>
+                <div class="form-group">
+                    <label>Priority Level</label>
+                    <select name="priority">
+                        <% priorities.forEach(function (p) { %><option value="<%= p %>" <%= p === 'Medium' ? 'selected' : '' %>><%= p %></option><% }); %>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Upload Evidence (Optional, max 10 MB)</label>
+                    <input type="file" name="evidence_file" accept=".png,.jpg,.jpeg,.pdf,.txt,.mp4,.mp3,.wav">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Detailed Description</label>
+                <textarea name="description" rows="4" placeholder="Describe what happened..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Complaint</button>
+        </form>
+    </div>
+</section>
+<%- include('partials/footer') %>
